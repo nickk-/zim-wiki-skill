@@ -26,6 +26,19 @@ is **not covered** — see the note in `SKILL.md`.
 - **CLI where it is safe.** The zim CLI is used for file-producing operations only; its stdout
   may be discarded depending on the build, so search goes through `grep`/`rg`.
 
+## Non-goals
+
+- **No Markdown notebooks.** Zim's Markdown mode is experimental; this skill covers
+  `text/x-zim-wiki` only.
+- **No writes by default.** The skill never edits, moves, or deletes pages on its own
+  initiative — see the permission rules in `SKILL.md`.
+- **No GUI automation, no live sync, no server mode.** The CLI is used for file-producing
+  operations (`export`, `index`), never `--gui`/`--server`.
+- **No duplication of Zim's own docs.** Field meanings, key bindings and syntax live in the
+  manual shipped with Zim; this skill points to it instead of copying it.
+- **No real content in tests.** Test runs use synthetic or copied fixtures, never the user's
+  actual notes with names and dates.
+
 ## Layout
 
 | File | Publishable? |
