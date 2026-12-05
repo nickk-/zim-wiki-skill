@@ -62,8 +62,11 @@ the linter is designed to catch.
 ## Install
 
 ```bash
-npx skills add <owner>/zim-wiki-skill --skill zim-notes
+npx skills add nickk-/zim-wiki-skill
 ```
+
+(Installs the skill from the repository root. `--skill <name>` is only needed when a
+repository contains several skills in subfolders.)
 
 ## Feedback
 
