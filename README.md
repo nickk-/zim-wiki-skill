@@ -30,6 +30,12 @@ the linter is designed to catch.
 npx skills add <owner>/zim-wiki-skill --skill zim-notes
 ```
 
+## Feedback
+
+Feedback is welcome — please open an **issue** in this repository, or contact the author
+directly. Pull requests are disabled on purpose: this skill is maintained by one person, and
+issues are easier to review than diffs.
+
 ## License
 
 MIT.
