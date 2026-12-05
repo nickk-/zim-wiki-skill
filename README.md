@@ -1,5 +1,7 @@
 # zim-wiki-skill
 
+[![skills.sh](https://skills.sh/b/nickk-/zim-wiki-skill)](https://skills.sh/nickk-/zim-wiki-skill)
+
 A skill for Zim - A Desktop Wiki.
 
 Lets an agent create, find, edit, and organize pages in Zim Desktop Wiki notebooks.
