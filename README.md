@@ -1,4 +1,6 @@
-# zim-notes — an agent skill for Zim Desktop Wiki
+# zim-wiki-skill
+
+A skill for Zim - A Desktop Wiki.
 
 Lets an agent create, find, edit, and organize pages in Zim Desktop Wiki notebooks.
 
@@ -21,6 +23,12 @@ python lint_skills.py zim-notes/SKILL.md zim-notes/README.md zim-notes/reference
 
 Must report 0 findings. `profile.md` is intentionally not linted — it holds the local data
 the linter is designed to catch.
+
+## Install
+
+```bash
+npx skills add <owner>/zim-wiki-skill --skill zim-notes
+```
 
 ## License
 
