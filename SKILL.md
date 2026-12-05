@@ -40,7 +40,12 @@ from other notebooks.
 
 ## Markup conventions
 
-Zim wiki format (`text/x-zim-wiki`), NOT Markdown:
+Zim wiki format (`text/x-zim-wiki`), NOT Markdown. **Markdown notebooks are not covered by
+this skill**: Zim's Markdown support is experimental (see its `Markdown_Syntax` manual page),
+and this skill is written for wiki-format notebooks only. If a notebook uses Markdown
+(`default_file_format=markdown` in its `notebook.zim`), say so and do not apply these rules.
+
+Wiki syntax:
 
 - **Headings**: `====== H1 ======`, `===== H2 =====`, `==== H3 ====`, `=== H4 ===` (equals on
   both sides). The page title is **six** equals; five is a section.

@@ -4,6 +4,11 @@ A skill for Zim - A Desktop Wiki.
 
 Lets an agent create, find, edit, and organize pages in Zim Desktop Wiki notebooks.
 
+## Scope
+
+Wiki-format notebooks (`text/x-zim-wiki`) only. Zim's Markdown support is experimental and
+is **not covered** — see the note in `SKILL.md`.
+
 ## Layout
 
 | File | Publishable? |
@@ -33,8 +38,7 @@ npx skills add <owner>/zim-wiki-skill --skill zim-notes
 ## Feedback
 
 Feedback is welcome — please open an **issue** in this repository, or contact the author
-directly. Pull requests are disabled on purpose: this skill is maintained by one person, and
-issues are easier to review than diffs.
+directly. Pull requests are disabled on purpose: issues are easier to review than diffs.
 
 ## License
 
