@@ -9,8 +9,8 @@ metadata:
 
 # Zim Desktop Wiki
 
-Zim stores wiki pages as plain text files (`text/x-zim-wiki`) in notebook folders and watches
-them on disk. This skill covers creating, finding, editing, and organizing that content.
+Zim stores wiki pages as plain text files (`text/x-zim-wiki`) in notebook folders. This skill covers
+creating, finding, editing, and organizing that content.
 
 **If a file `profile.md` sits next to this `SKILL.md`, read it first** — it holds local
 paths, notebook lists, and house conventions. Without it, discover everything yourself:
@@ -29,7 +29,14 @@ notebooks are folders containing `notebook.zim`; read their metadata from that f
    detect the existing style of the specific file before writing (see "Writing files safely").
 5. **Do not reformat or reflow existing content** — edit only what was asked for, including not
    "normalising" line endings in existing files.
-6. Zim watches files on disk; after editing, files are valid immediately. No restart needed.
+6. **Zim does not reload a page on its own, and you cannot see which page is open there.** Your
+   edit is on disk at once, but an open page keeps showing the old text until the user leaves and
+   reopens it or reloads it (`<Ctrl>R` or `F5`). Both reload commands **save the open page
+   first**, so unsaved changes in Zim would overwrite your edit. So: name every page you intend
+   to change when you ask for permission, and ask the user to make sure none of them has unsaved
+   changes in Zim. After writing, list the changed pages again. If the user did have unsaved
+   changes, the safe order is to let Zim save first and then re-apply your edit. A new page may
+   need //Tools → Check and Update Index// before it shows in the index; images need a reload.
 
 ## Notebooks
 
