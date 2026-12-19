@@ -138,6 +138,14 @@ the **page name with spaces**, not the file name with underscores.
 entries (often called "Landing Zone" or "Sort Out"), append there; otherwise append at the
 end and tell the user where you put it. Do not invent a new section.
 
+## Showing content to the user
+
+Notebook pages can hold secrets such as API keys, passwords or tokens, and capture pages collect
+them unchecked. When you print, quote or list notebook content (whole files, line ranges, search
+hits), mask token-like strings before they reach the transcript: long key fragments, with or
+without a provider prefix, and values in `key = value` lines. Report the find to the user
+separately and never copy a secret into another note.
+
 ## Journal pages
 
 Journals live in a `Journal/` folder; the layout differs per notebook. Always list that
@@ -169,6 +177,11 @@ A notebook is a tree of pages; the tree is the folder structure on disk:
   Prefixes: leading `:` = from notebook top level, `+` = subpage of current page, `#` = anchor
   within the page, `?` = interwiki, `/` = external file. Use `:` or `+` when the intent must
   be unambiguous.
+- **A folder is not a page.** Before you propose `<Folder>/<Name>` as a destination (for example
+  when sorting a capture page), check for `<Name>.txt` separately: a folder of that name may hold only
+  attachments or subpages, or nothing at all. If the page does not exist, say so and propose
+  creating and linking it (see "Creating a new page") instead of naming an empty folder as the
+  target.
 - **Links to pages that do not exist yet are valid.** Zim creates the page on click. A
   "dangling" link is an intention, not a defect — never delete or "repair" it.
 - **Never rename, move or delete pages on disk.** Zim's "Delete Page" moves the page plus all
@@ -181,8 +194,11 @@ A notebook is a tree of pages; the tree is the folder structure on disk:
 Text editors and naive write helpers normalise line endings to LF, which silently rewrites a
 CRLF file. Procedure for every write to a notebook file:
 
-1. Detect the existing style, e.g. `python -c "print(b'\r\n' in open(r'PATH','rb').read())"`.
-   For a new file, use the notebook's `endofline` (`dos` → CRLF, `unix` → LF).
+1. Detect the existing style by counting bytes, e.g.
+   `python -c "b=open(r'PATH','rb').read(); print(b.count(b'\r\n'), b.count(b'\n')-b.count(b'\r\n'))"`
+   (CRLF lines, LF-only lines). Do not infer line endings from `sed`, `grep` or `cat -A` in a shell:
+   in MSYS / Git Bash on Windows, `sed` strips `\r`, so a CRLF file looks like LF. For a new file, use
+   the notebook's `endofline` (`dos` → CRLF, `unix` → LF).
 2. Write **bytes**, not text, with the detected ending, UTF-8 without BOM:
 
 ```python
