@@ -58,6 +58,11 @@ Consequences:
 `--export --format=html -o <temp dir>` produced a full HTML site. Judge such commands by the
 files they create, not by terminal output.
 
+Opening a page in the running instance: `zim <notebook> "<Page Name>"` switched the running Zim
+to that page, showed an externally created file, and re-read an externally changed file, also
+when that page was already open (buffer unmodified). The file on disk was left untouched.
+Not tested: the same call while the open page has unsaved changes in Zim.
+
 ## Rules for using the CLI
 
 1. **Ask before running any CLI command that writes into a notebook** (`--index`, `--import`,
@@ -66,8 +71,13 @@ files they create, not by terminal output.
 2. **`--export` into a temp directory needs no permission.** Never set `-o` to a notebook path.
 3. **Never run `--convert-notebook`** without explicit permission *and* a backup — the manual
    itself marks it `!!!EXPERIMENTAL MAKE A BACKUP FIRST!!!`. It rewrites every page.
-4. **Do not launch the GUI** (`--gui`, or no subcommand at all) — it attaches to or starts a
-   desktop process and blocks. Not useful for agent work.
+4. **The plain call is a reload signal, not a way to read back.** `zim <notebook> "<Page Name>"`
+   with no subcommand hands the page to the running instance, which opens it from disk; the
+   command returns within seconds. Use it after editing pages so the user sees the change, and
+   say that you are doing so, because it switches the page the user is looking at. With no
+   instance running it starts the GUI and blocks, so run it with a timeout. Never add
+   `--non-unique`. The call saves an open page first if it has unsaved changes, which can
+   overwrite your edit; this case was not tested.
 5. **Do not use `--server`** unless explicitly asked; it opens a network port.
 6. Zim's HTML export is **not** a searchable offline site (no full-text index). Do not offer it
    as a substitute for a real static-site build.

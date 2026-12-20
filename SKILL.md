@@ -30,13 +30,16 @@ notebooks are folders containing `notebook.zim`; read their metadata from that f
 5. **Do not reformat or reflow existing content** — edit only what was asked for, including not
    "normalising" line endings in existing files.
 6. **Zim does not reload a page on its own, and you cannot see which page is open there.** Your
-   edit is on disk at once, but an open page keeps showing the old text until the user leaves and
-   reopens it or reloads it (`<Ctrl>R` or `F5`). Both reload commands **save the open page
-   first**, so unsaved changes in Zim would overwrite your edit. So: name every page you intend
-   to change when you ask for permission, and ask the user to make sure none of them has unsaved
-   changes in Zim. After writing, list the changed pages again. If the user did have unsaved
-   changes, the safe order is to let Zim save first and then re-apply your edit. A new page may
-   need //Tools → Check and Update Index// before it shows in the index; images need a reload.
+   edit is on disk at once; an open page shows it only after a reload. To trigger one, call
+   `zim <notebook folder> "<Page Name>"` for each changed page, as a plain call without
+   `--non-unique`: the running Zim instance then opens that page anew from disk, even if it is
+   already open (tested, see `references/zim-cli.md`). What you still cannot see are unsaved
+   changes in Zim. Zim saves them by itself a few seconds after the last keystroke, but a save
+   that lands after your edit overwrites it. So name every page you intend to change when you
+   ask for permission, and list the changed pages again afterwards. If the user lost an edit
+   this way, re-apply yours once Zim has saved. After creating a page, check that its file name
+   is exactly the mapped one (spaces become underscores): under a wrong name Zim treats the
+   page as not yet created and shows an empty template.
 
 ## Notebooks
 
