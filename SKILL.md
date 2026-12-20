@@ -39,7 +39,10 @@ notebooks are folders containing `notebook.zim`; read their metadata from that f
    ask for permission, and list the changed pages again afterwards. If the user lost an edit
    this way, re-apply yours once Zim has saved. After creating a page, check that its file name
    is exactly the mapped one (spaces become underscores): under a wrong name Zim treats the
-   page as not yet created and shows an empty template.
+   page as not yet created and shows an empty template. Zim finds a page created externally as
+   soon as it is opened; the side pane lists it only after //Tools → Check and Update Index//.
+   A page whose file was removed externally stays listed there until the user clicks it; Zim
+   then drops it from the index by itself.
 
 ## Notebooks
 
